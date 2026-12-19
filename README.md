@@ -6,7 +6,7 @@ A mobile-first booking portal for local painters, plumbers, masons, electricians
 - Customer booking form with service, work type, description, area, full address, preferred date/time and optional photo URL.
 - Admin dashboard with request review, approval/rejection, worker assignment, notes and job status.
 - ₹100 fixed booking-fee tracking. Actual labour/work cost is discussed and agreed at the customer's site.
-- Booking lookup by mobile number.
+- Booking lookup using both the booking reference and the matching mobile number.
 - Supabase-backed shared records when configured; browser-local demo mode otherwise.
 - Responsive Next.js interface.
 
