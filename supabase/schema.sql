@@ -32,6 +32,10 @@ create index if not exists bookings_phone_idx on public.bookings(phone);
 create index if not exists bookings_status_created_idx on public.bookings(status, created_at desc);
 alter table public.bookings enable row level security;
 
+grant select on public.admin_users to authenticated;
+grant insert on public.bookings to anon, authenticated;
+grant select, update on public.bookings to authenticated;
+
 -- Anyone may submit a booking request. Public users cannot read or modify requests.
 create policy "Anyone can submit a booking" on public.bookings
   for insert to anon, authenticated with check (
