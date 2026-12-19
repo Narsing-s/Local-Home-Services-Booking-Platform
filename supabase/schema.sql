@@ -50,3 +50,19 @@ create policy "Admins can update bookings" on public.bookings
 
 -- After creating an admin user in Supabase Authentication, add their UUID:
 -- insert into public.admin_users (user_id) values ('YOUR-AUTH-USER-UUID');
+
+-- Customer tracking requires both the booking reference and the matching phone number.
+-- Only minimal, non-address booking details are returned.
+create or replace function public.track_customer_booking(lookup_phone text, lookup_booking_id text)
+returns table (id text, service text, work_type text, status text, created_at timestamptz, area text)
+language sql
+security definer
+set search_path = public
+as $$
+  select b.id, b.service, b.work_type, b.status, b.created_at, b.area
+  from public.bookings b
+  where b.phone = lookup_phone and lower(b.id) = lower(lookup_booking_id)
+  limit 1;
+$$;
+revoke all on function public.track_customer_booking(text, text) from public;
+grant execute on function public.track_customer_booking(text, text) to anon, authenticated;
