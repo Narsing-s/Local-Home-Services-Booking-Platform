@@ -18,6 +18,7 @@ export default function Home() {
   const [message,setMessage] = useState("");
   const [menu,setMenu] = useState(false);
   const [trackPhone,setTrackPhone] = useState("");
+  const [trackId,setTrackId] = useState("");
   const [tracked,setTracked] = useState<Booking[]>([]);
   const [demo,setDemo] = useState(false);
   useEffect(()=>setDemo(!hasSupabase),[]);
@@ -38,11 +39,11 @@ export default function Home() {
     finally { setBusy(false); }
   };
   const track = async () => {
-    if (!trackPhone.trim()) return;
+    if (!trackPhone.trim() || !trackId.trim()) return;
     if (hasSupabase && supabase) {
-      const { data } = await supabase.from("bookings").select("id,service,work_type,status,created_at,area").eq("phone",trackPhone.trim()).order("created_at",{ascending:false});
+      const { data } = await supabase.rpc("track_customer_booking", { lookup_phone: trackPhone.trim(), lookup_booking_id: trackId.trim() });
       setTracked((data || []) as Booking[]);
-    } else setTracked(readDemoBookings().filter(b=>b.phone===trackPhone.trim()));
+    } else setTracked(readDemoBookings().filter(b=>b.phone===trackPhone.trim() && b.id.toLowerCase()===trackId.trim().toLowerCase()));
   };
   return <main>
     <header className="bg-paper border-b border-[#e8ece5] sticky top-0 z-30">
@@ -65,7 +66,7 @@ export default function Home() {
           <div className="flex flex-wrap gap-5 mt-9 text-xs font-bold text-[#637168]"><span className="flex items-center gap-2"><ShieldCheck size={16} className="text-forest"/> Admin-reviewed requests</span><span className="flex items-center gap-2"><MapPin size={16} className="text-forest"/> Local area service</span></div>
         </div>
         <div className="relative max-w-[520px] lg:justify-self-end w-full">
-          <div className="rounded-[30px] overflow-hidden bg-[#dbe5d8] aspect-[5/4] relative shadow-soft"><img src="https://images.unsplash.com/photo-162190 au?auto=format&fit=crop&w=1200&q=85" alt="Home service professional at work" className="hidden"/>
+          <div className="rounded-[30px] overflow-hidden bg-[#dbe5d8] aspect-[5/4] relative shadow-soft">
             <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85" alt="Professional home maintenance worker" className="w-full h-full object-cover"/>
             <div className="absolute inset-0 bg-gradient-to-t from-[#17251f]/50 via-transparent to-transparent"/>
             <div className="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur rounded-2xl p-4 flex items-center justify-between"><div><p className="text-xs text-gray-500 font-semibold">YOUR HOME, IN GOOD HANDS</p><p className="font-black text-lg">One request. A helping hand.</p></div><span className="w-11 h-11 bg-lime rounded-full grid place-items-center"><Check size={22}/></span></div>
@@ -100,7 +101,7 @@ export default function Home() {
         <button disabled={busy} className="btn btn-primary w-full mt-6 disabled:opacity-60">{busy?"Submitting request...":"Submit booking request"} <ArrowRight size={17}/></button>
       </form></div></section>
 
-    <section id="track" className="bg-[#edf2e9] py-16"><div className="container max-w-3xl"><div className="text-center"><p className="eyebrow text-forest mb-3">KEEP IN THE LOOP</p><h2 className="text-3xl font-black">Track your request</h2><p className="text-gray-500 mt-2">Enter the mobile number used while booking.</p></div><div className="flex gap-2 mt-7"><input className="field" value={trackPhone} onChange={e=>setTrackPhone(e.target.value)} placeholder="Your mobile number"/><button className="btn btn-dark shrink-0" onClick={track}>Find booking</button></div>{tracked.length>0&&<div className="grid gap-3 mt-5">{tracked.map(b=><div key={b.id} className="card p-4 flex flex-wrap justify-between gap-3"><div><p className="font-black">{b.service} · {b.work_type}</p><p className="text-xs text-gray-500 mt-1">{b.id} · {b.area}</p></div><span className="text-xs font-bold rounded-full bg-[#eff5e9] text-forest px-3 py-2 self-center">{b.status}</span></div>)}</div>}{tracked.length===0&&trackPhone&&<p className="text-center text-sm text-gray-500 mt-4">No matching bookings found yet. Check the mobile number and try again.</p>}</div></section>
+    <section id="track" className="bg-[#edf2e9] py-16"><div className="container max-w-3xl"><div className="text-center"><p className="eyebrow text-forest mb-3">KEEP IN THE LOOP</p><h2 className="text-3xl font-black">Track your request</h2><p className="text-gray-500 mt-2">Enter your booking reference and the mobile number used.</p></div><div className="grid sm:grid-cols-[1fr_1fr_auto] gap-2 mt-7"><input className="field" value={trackId} onChange={e=>setTrackId(e.target.value)} placeholder="Booking reference (e.g. KS-1234567)"/><input className="field" value={trackPhone} onChange={e=>setTrackPhone(e.target.value)} placeholder="Your mobile number"/><button className="btn btn-dark shrink-0" onClick={track}>Find booking</button></div>{tracked.length>0&&<div className="grid gap-3 mt-5">{tracked.map(b=><div key={b.id} className="card p-4 flex flex-wrap justify-between gap-3"><div><p className="font-black">{b.service} · {b.work_type}</p><p className="text-xs text-gray-500 mt-1">{b.id} · {b.area}</p></div><span className="text-xs font-bold rounded-full bg-[#eff5e9] text-forest px-3 py-2 self-center">{b.status}</span></div>)}</div>}{tracked.length===0&&trackPhone&&<p className="text-center text-sm text-gray-500 mt-4">No matching bookings found yet. Check the mobile number and try again.</p>}</div></section>
 
     <footer className="bg-[#17251f] text-white py-10"><div className="container flex flex-col sm:flex-row justify-between gap-6"><div><p className="font-black text-2xl">kaam<span className="text-lime">setu</span></p><p className="text-white/50 text-sm mt-2">Local work. Trusted hands.</p></div><div className="text-sm text-white/60 flex flex-col sm:items-end gap-2"><a href="/admin" className="hover:text-lime">Admin portal</a><p>© {new Date().getFullYear()} KaamSetu. All rights reserved.</p></div></div></footer>
     {demo&&<div className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-4 sm:w-auto bg-[#17251f] text-white text-[11px] px-4 py-3 rounded-xl shadow-xl z-40">Demo storage active · Add Supabase credentials for shared live bookings.</div>}
