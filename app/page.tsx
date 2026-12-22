@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Check, ChevronDown, Clock3, Hammer, House, MapPin, Paintbrush, Phone, ShieldCheck, Sparkles, Wrench, Zap, Menu, X, ClipboardList, BadgeCheck } from "lucide-react";
+import { ArrowRight, Check, Clock3, Hammer, House, MapPin, Paintbrush, ShieldCheck, Wrench, Zap, Menu, X, BadgeCheck, Flower2, Sparkles } from "lucide-react";
 import { hasSupabase, supabase } from "@/lib/supabase";
 import { Booking, makeId, readDemoBookings, writeDemoBookings } from "@/lib/bookings";
 
@@ -8,7 +8,7 @@ const services = [
   { name: "Painter", detail: "Interior, exterior & touch-ups", icon: Paintbrush, tone: "bg-orange-50 text-orange-700" },
   { name: "Plumber", detail: "Leaks, fittings & repairs", icon: Wrench, tone: "bg-sky-50 text-sky-700" },
   { name: "Mason", detail: "Brickwork, plaster & tiling", icon: Hammer, tone: "bg-amber-50 text-amber-800" },
-  { name: "Electrician", detail: "Wiring, fans & installations", icon: Zap, tone: "bg-violet-50 text-violet-700" }
+  { name: "Electrician", detail: "Wiring, fans & installations", icon: Zap, tone: "bg-violet-50 text-violet-700" },\n  { name: "Poojari", detail: "Home poojas, vrathams & homams", icon: Flower2, tone: "bg-rose-50 text-rose-700" },\n  { name: "Carpenter", detail: "Furniture, doors & woodwork", icon: Hammer, tone: "bg-amber-50 text-amber-800" },\n  { name: "AC technician", detail: "AC service & installation", icon: Zap, tone: "bg-cyan-50 text-cyan-700" },\n  { name: "Cleaner", detail: "Deep cleaning & maintenance", icon: Sparkles, tone: "bg-lime-50 text-lime-700" }
 ];
 const empty = { customer_name:"", phone:"", service:"Painter", work_type:"", description:"", area:"", address:"", preferred_date:"", preferred_time:"Any time", photo_url:"" };
 
@@ -49,11 +49,11 @@ export default function Home() {
     <header className="bg-paper border-b border-[#e8ece5] sticky top-0 z-30">
       <div className="container h-[76px] flex items-center justify-between">
         <a href="#" className="flex items-center gap-3"><span className="w-10 h-10 rounded-2xl bg-forest text-lime grid place-items-center"><House size={21}/></span><span className="font-black text-xl tracking-tight">kaam<span className="text-forest">setu</span><small className="block text-[9px] tracking-[.2em] text-gray-500 font-bold -mt-1">LOCAL WORK. TRUSTED HANDS.</small></span></a>
-        <nav className="hidden md:flex items-center gap-8 text-sm font-bold text-[#526158]"><a href="#services" className="hover:text-forest">Services</a><a href="#how" className="hover:text-forest">How it works</a><a href="#book" className="hover:text-forest">Book a professional</a><a href="#track" className="hover:text-forest">Track request</a></nav>
+        <nav className="hidden md:flex items-center gap-8 text-sm font-bold text-[#526158]"><a href="#services" className="hover:text-forest">Services</a><a href="/poojari" className="hover:text-forest">Poojari booking</a><a href="#how" className="hover:text-forest">How it works</a><a href="#book" className="hover:text-forest">Book a professional</a><a href="#track" className="hover:text-forest">Track request</a></nav>
         <div className="hidden md:flex gap-3"><a className="btn btn-light text-sm" href="/admin">Admin login</a><a className="btn btn-primary text-sm" href="#book">Book a service <ArrowRight size={16}/></a></div>
         <button className="md:hidden p-2" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button>
       </div>
-      {menu&&<div className="md:hidden px-5 pb-5 grid gap-3 font-semibold"><a href="#services" onClick={()=>setMenu(false)}>Services</a><a href="#how" onClick={()=>setMenu(false)}>How it works</a><a href="#book" onClick={()=>setMenu(false)}>Book now</a><a href="/admin">Admin login</a></div>}
+      {menu&&<div className="md:hidden px-5 pb-5 grid gap-3 font-semibold"><a href="#services" onClick={()=>setMenu(false)}>Services</a><a href="/poojari" onClick={()=>setMenu(false)}>Poojari booking</a><a href="#how" onClick={()=>setMenu(false)}>How it works</a><a href="#book" onClick={()=>setMenu(false)}>Book now</a><a href="/admin">Admin login</a></div>}
     </header>
 
     <section className="relative overflow-hidden bg-[#edf2e9]">
@@ -88,7 +88,7 @@ export default function Home() {
         <div className="grid sm:grid-cols-2 gap-5">
           <div><label className="label">Your full name *</label><input className="field" required value={form.customer_name} onChange={e=>update("customer_name",e.target.value)} placeholder="Enter your name"/></div>
           <div><label className="label">Mobile number *</label><input className="field" required inputMode="tel" pattern="[0-9+() -]{10,15}" value={form.phone} onChange={e=>update("phone",e.target.value)} placeholder="10-digit mobile number"/></div>
-          <div><label className="label">Service required *</label><select className="field" value={form.service} onChange={e=>update("service",e.target.value)}>{[...services.map(s=>s.name),"Carpenter","AC technician","Cleaner","Other"].map(s=><option key={s}>{s}</option>)}</select></div>
+          <div><label className="label">Service required *</label><select className="field" value={form.service} onChange={e=>update("service",e.target.value)}>{[...services.map(s=>s.name),"Other"].map(s=><option key={s}>{s}</option>)}</select></div>
           <div><label className="label">Type of work *</label><input className="field" required value={form.work_type} onChange={e=>update("work_type",e.target.value)} placeholder="e.g. Bathroom pipe repair"/></div>
           <div className="sm:col-span-2"><label className="label">Describe the work *</label><textarea className="field min-h-28 resize-y" required minLength={10} value={form.description} onChange={e=>update("description",e.target.value)} placeholder="Explain what needs to be done, approximate size, materials or any special requirements..."/></div>
           <div><label className="label">Area / locality *</label><input className="field" required value={form.area} onChange={e=>update("area",e.target.value)} placeholder="e.g. Madhurawada"/></div>
