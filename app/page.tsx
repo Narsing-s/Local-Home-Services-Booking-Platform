@@ -65,7 +65,7 @@ export default function Home() {
       <div className="container grid lg:grid-cols-[1.05fr_.95fr] gap-12 items-center py-16 md:py-24 relative">
         <div><div className="inline-flex items-center gap-2 bg-white rounded-full px-4 py-2 text-xs font-extrabold text-forest mb-7"><span className="w-2 h-2 rounded-full bg-forest"/> YOUR NEIGHBOURHOOD, SORTED</div>
           <h1 className="text-[46px] sm:text-6xl lg:text-[68px] leading-[1.04] font-black tracking-[-.055em] max-w-[650px]">Good work.<br/><span className="text-forest">Right at</span> your doorstep.</h1>
-          <p className="text-[#637168] text-lg leading-8 mt-6 max-w-[510px]">Book dependable local painters, plumbers, masons and electricians. Tell us what needs fixing — we’ll help connect you with the right hands.</p>
+          <p className="text-[#637168] text-lg leading-8 mt-6 max-w-[510px]">Book local home-service professionals, cleaners and Poojaris. Tell us what you need — we’ll help connect you with the right person.</p>
           <div className="flex flex-wrap gap-3 mt-8"><a href="#book" className="btn btn-primary">Request a professional <ArrowRight size={17}/></a><a href="#how" className="btn btn-light">See how it works</a></div>
           <div className="flex flex-wrap gap-5 mt-9 text-xs font-bold text-[#637168]"><span className="flex items-center gap-2"><ShieldCheck size={16} className="text-forest"/> Admin-reviewed requests</span><span className="flex items-center gap-2"><MapPin size={16} className="text-forest"/> Local area service</span></div>
         </div>
@@ -92,7 +92,7 @@ export default function Home() {
         <div className="grid sm:grid-cols-2 gap-5">
           <div><label className="label">Your full name *</label><input className="field" required value={form.customer_name} onChange={e=>update("customer_name",e.target.value)} placeholder="Enter your name"/></div>
           <div><label className="label">Mobile number *</label><input className="field" required inputMode="tel" pattern="[0-9+() -]{10,15}" value={form.phone} onChange={e=>update("phone",e.target.value)} placeholder="10-digit mobile number"/></div>
-          <div><label className="label">Service required *</label><select className="field" value={form.service} onChange={e=>update("service",e.target.value)}>{[...services.map(s=>s.name),"Other"].map(s=><option key={s}>{s}</option>)}</select></div>
+          <div><label className="label">Service required *</label><select className="field" value={form.service} onChange={e=>update("service",e.target.value)}>{[...services.filter(s=>s.name!=="Poojari").map(s=>s.name),"Other"].map(s=><option key={s}>{s}</option>)}</select></div>
           <div><label className="label">Type of work *</label><input className="field" required value={form.work_type} onChange={e=>update("work_type",e.target.value)} placeholder="e.g. Bathroom pipe repair"/></div>
           <div className="sm:col-span-2"><label className="label">Describe the work *</label><textarea className="field min-h-28 resize-y" required minLength={10} value={form.description} onChange={e=>update("description",e.target.value)} placeholder="Explain what needs to be done, approximate size, materials or any special requirements..."/></div>
           <div><label className="label">Area / locality *</label><input className="field" required value={form.area} onChange={e=>update("area",e.target.value)} placeholder="e.g. Madhurawada"/></div>
