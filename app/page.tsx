@@ -8,7 +8,11 @@ const services = [
   { name: "Painter", detail: "Interior, exterior & touch-ups", icon: Paintbrush, tone: "bg-orange-50 text-orange-700" },
   { name: "Plumber", detail: "Leaks, fittings & repairs", icon: Wrench, tone: "bg-sky-50 text-sky-700" },
   { name: "Mason", detail: "Brickwork, plaster & tiling", icon: Hammer, tone: "bg-amber-50 text-amber-800" },
-  { name: "Electrician", detail: "Wiring, fans & installations", icon: Zap, tone: "bg-violet-50 text-violet-700" },\n  { name: "Poojari", detail: "Home poojas, vrathams & homams", icon: Flower2, tone: "bg-rose-50 text-rose-700" },\n  { name: "Carpenter", detail: "Furniture, doors & woodwork", icon: Hammer, tone: "bg-amber-50 text-amber-800" },\n  { name: "AC technician", detail: "AC service & installation", icon: Zap, tone: "bg-cyan-50 text-cyan-700" },\n  { name: "Cleaner", detail: "Deep cleaning & maintenance", icon: Sparkles, tone: "bg-lime-50 text-lime-700" }
+  { name: "Electrician", detail: "Wiring, fans & installations", icon: Zap, tone: "bg-violet-50 text-violet-700" },
+  { name: "Poojari", detail: "Home poojas, vrathams & homams", icon: Flower2, tone: "bg-rose-50 text-rose-700" },
+  { name: "Carpenter", detail: "Furniture, doors & woodwork", icon: Hammer, tone: "bg-amber-50 text-amber-800" },
+  { name: "AC technician", detail: "AC service & installation", icon: Zap, tone: "bg-cyan-50 text-cyan-700" },
+  { name: "Cleaner", detail: "Deep cleaning & maintenance", icon: Sparkles, tone: "bg-lime-50 text-lime-700" }
 ];
 const empty = { customer_name:"", phone:"", service:"Painter", work_type:"", description:"", area:"", address:"", preferred_date:"", preferred_time:"Any time", photo_url:"" };
 
