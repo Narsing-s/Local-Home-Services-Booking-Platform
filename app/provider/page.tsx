@@ -1,0 +1,1 @@
+import ProviderPortal from "@/components/ProviderPortal"; export default function Page(){return <ProviderPortal role="professional"/>;}
