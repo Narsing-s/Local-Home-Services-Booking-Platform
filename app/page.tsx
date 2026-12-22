@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Check, Clock3, Hammer, House, MapPin, Paintbrush, ShieldCheck, Wrench, Zap, Menu, X, BadgeCheck, Flower2 } from "lucide-react";
+import { ArrowRight, Check, Clock3, Hammer, House, MapPin, Paintbrush, ShieldCheck, Wrench, Zap, Menu, X, BadgeCheck, Flower2, Sparkles } from "lucide-react";
 import { hasSupabase, supabase } from "@/lib/supabase";
 import { Booking, makeId, readDemoBookings, writeDemoBookings } from "@/lib/bookings";
 
