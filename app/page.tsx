@@ -26,7 +26,8 @@ export default function Home() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setMessage("");
     try {
-      let customerUserId: string | null = null;\n      if (hasSupabase && supabase) { const { data } = await supabase.auth.getUser(); customerUserId = data.user?.id ?? null; }\n      const booking = { ...form, customer_user_id: customerUserId, id: makeId(), created_at: new Date().toISOString(), status:"pending" as const, booking_fee:100, payment_status:"unpaid" as const };
+      let customerUserId: string | null = null;
+      if (hasSupabase && supabase) { const { data } = await supabase.auth.getUser(); customerUserId = data.user?.id ?? null; }\n      const booking = { ...form, customer_user_id: customerUserId, id: makeId(), created_at: new Date().toISOString(), status:"pending" as const, booking_fee:100, payment_status:"unpaid" as const };
       if (hasSupabase && supabase) {
         const { error } = await supabase.from("bookings").insert(booking);
         if (error) throw error;
