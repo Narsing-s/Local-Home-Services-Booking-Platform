@@ -294,3 +294,5 @@ grant execute on function public.provider_update_job(text,text,text) to authenti
 
 drop policy if exists "Providers update own profile" on public.provider_profiles;
 create policy "Providers update own profile" on public.provider_profiles for update to authenticated using(user_id=auth.uid()) with check(user_id=auth.uid());
+
+grant insert,update,delete on public.service_categories to authenticated;
