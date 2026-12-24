@@ -11,7 +11,7 @@ export default function PoojariBookingPage(){
  const set=(key:keyof typeof initial,value:string)=>setForm(p=>({...p,[key]:value}));
  async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setMessage("");
   try{
-   const booking:Booking={...form,id:makeId(),created_at:new Date().toISOString(),service:"Poojari",description:form.description+" | Language: "+form.language+" | Samagri: "+form.samagri,status:"pending",booking_fee:100,payment_status:"unpaid"};
+   let customerUserId:string|null=null;if(hasSupabase&&supabase){const {data}=await supabase.auth.getUser();customerUserId=data.user?.id??null;}const booking:Booking={...form,customer_user_id:customerUserId,id:makeId(),created_at:new Date().toISOString(),service:"Poojari",description:form.description+" | Language: "+form.language+" | Samagri: "+form.samagri,status:"pending",booking_fee:100,payment_status:"unpaid"};
    if(hasSupabase&&supabase){const {error}=await supabase.from("bookings").insert(booking);if(error)throw error;}
    else writeDemoBookings([booking,...readDemoBookings()]);
    setMessage("Poojari request "+booking.id+" submitted. The team will confirm priest availability. No payment is taken now.");setForm(initial);
