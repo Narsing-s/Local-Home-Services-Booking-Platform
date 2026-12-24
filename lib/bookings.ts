@@ -1,10 +1,10 @@
 export type BookingStatus = "pending" | "approved" | "rejected" | "assigned" | "in_progress" | "completed" | "cancelled";
 export type Booking = {
-  id: string; created_at: string; customer_name: string; phone: string; service: string; customer_user_id?: string | null; provider_id?: string | null; provider_job_status?: "assigned" | "accepted" | "on_the_way" | "started" | "completed";
+  id: string; created_at: string; customer_name: string; phone: string; service: string; customer_user_id?: string | null;
   work_type: string; description: string; area: string; address: string;
   preferred_date: string; preferred_time: string; photo_url?: string | null;
   status: BookingStatus; booking_fee: number; payment_status: "unpaid" | "paid" | "waived";
-  worker_name?: string | null; admin_note?: string | null; cancelled_at?: string | null;
+  worker_name?: string | null; provider_id?: string | null; admin_note?: string | null; cancelled_at?: string | null;
 };
 const KEY = "kaamsetu_bookings_v1";
 export function readDemoBookings(): Booking[] {
