@@ -8,7 +8,11 @@ const services = [
   { name: "Painter", detail: "Interior, exterior & touch-ups", icon: Paintbrush, tone: "bg-orange-50 text-orange-700" },
   { name: "Plumber", detail: "Leaks, fittings & repairs", icon: Wrench, tone: "bg-sky-50 text-sky-700" },
   { name: "Mason", detail: "Brickwork, plaster & tiling", icon: Hammer, tone: "bg-amber-50 text-amber-800" },
-  { name: "Electrician", detail: "Wiring, fans & installations", icon: Zap, tone: "bg-violet-50 text-violet-700" },\n  { name: "Poojari", detail: "Home poojas, vrathams & homams", icon: Flower2, tone: "bg-rose-50 text-rose-700" },\n  { name: "Carpenter", detail: "Furniture, doors & woodwork", icon: Hammer, tone: "bg-amber-50 text-amber-800" },\n  { name: "AC technician", detail: "AC service & installation", icon: Zap, tone: "bg-cyan-50 text-cyan-700" },\n  { name: "Cleaner", detail: "Deep cleaning & maintenance", icon: Sparkles, tone: "bg-lime-50 text-lime-700" }
+  { name: "Electrician", detail: "Wiring, fans & installations", icon: Zap, tone: "bg-violet-50 text-violet-700" },
+  { name: "Poojari", detail: "Home poojas, vrathams & homams", icon: Flower2, tone: "bg-rose-50 text-rose-700" },
+  { name: "Carpenter", detail: "Furniture, doors & woodwork", icon: Hammer, tone: "bg-amber-50 text-amber-800" },
+  { name: "AC technician", detail: "AC service & installation", icon: Zap, tone: "bg-cyan-50 text-cyan-700" },
+  { name: "Cleaner", detail: "Deep cleaning & maintenance", icon: Sparkles, tone: "bg-lime-50 text-lime-700" }
 ];
 const empty = { customer_name:"", phone:"", service:"Painter", work_type:"", description:"", area:"", address:"", preferred_date:"", preferred_time:"Any time", photo_url:"" };
 
@@ -20,14 +24,17 @@ export default function Home() {
   const [trackPhone,setTrackPhone] = useState("");
   const [trackId,setTrackId] = useState("");
   const [tracked,setTracked] = useState<Booking[]>([]);
-  const [demo,setDemo] = useState(false);\n  const [catalog,setCatalog] = useState(services);
-  useEffect(()=>setDemo(!hasSupabase),[]);\n  useEffect(()=>{ if(hasSupabase && supabase){ supabase.from("service_categories").select("name,description").eq("active",true).order("name").then(({data})=>{ if(data?.length){ const icons:Record<string,any>={Painter:Paintbrush,Plumber:Wrench,Mason:Hammer,Electrician:Zap,Poojari:Flower2,Carpenter:Hammer,"AC technician":Zap,Cleaner:Sparkles}; setCatalog(data.map(x=>({name:x.name,detail:x.description,icon:icons[x.name]||House,tone:"bg-[#eff5e9] text-forest"}))); } }); } },[]);
+  const [demo,setDemo] = useState(false);
+  const [catalog,setCatalog] = useState(services);
+  useEffect(()=>setDemo(!hasSupabase),[]);
+  useEffect(()=>{ if(hasSupabase && supabase){ supabase.from("service_categories").select("name,description").eq("active",true).order("name").then(({data})=>{ if(data?.length){ const icons:Record<string,any>={Painter:Paintbrush,Plumber:Wrench,Mason:Hammer,Electrician:Zap,Poojari:Flower2,Carpenter:Hammer,"AC technician":Zap,Cleaner:Sparkles}; setCatalog(data.map(x=>({name:x.name,detail:x.description,icon:icons[x.name]||House,tone:"bg-[#eff5e9] text-forest"}))); } }); } },[]);
   const update = (key: keyof typeof empty, value:string) => setForm(p=>({...p,[key]:value}));
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setMessage("");
     try {
       let customerUserId: string | null = null;
-      if (hasSupabase && supabase) { const { data } = await supabase.auth.getUser(); customerUserId = data.user?.id ?? null; }\n      const booking = { ...form, customer_user_id: customerUserId, id: makeId(), created_at: new Date().toISOString(), status:"pending" as const, booking_fee:100, payment_status:"unpaid" as const };
+      if (hasSupabase && supabase) { const { data } = await supabase.auth.getUser(); customerUserId = data.user?.id ?? null; }
+      const booking = { ...form, customer_user_id: customerUserId, id: makeId(), created_at: new Date().toISOString(), status:"pending" as const, booking_fee:100, payment_status:"unpaid" as const };
       if (hasSupabase && supabase) {
         const { error } = await supabase.from("bookings").insert(booking);
         if (error) throw error;
