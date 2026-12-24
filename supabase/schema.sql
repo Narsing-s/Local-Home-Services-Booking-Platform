@@ -6,6 +6,7 @@ create table if not exists public.admin_users (
   created_at timestamptz not null default now()
 );
 alter table public.admin_users enable row level security;
+drop policy if exists "Admins can read own admin record" on public.admin_users;
 create policy "Admins can read own admin record" on public.admin_users
   for select to authenticated using (user_id = auth.uid());
 
@@ -36,6 +37,8 @@ grant select on public.admin_users to authenticated;
 grant insert on public.bookings to anon, authenticated;
 grant select, update on public.bookings to authenticated;
 
+drop policy if exists "Admins can view bookings" on public.bookings;
+drop policy if exists "Admins can update bookings" on public.bookings;
 -- Anyone may submit a booking request. Public users cannot read or modify requests.
 create policy "Anyone can submit a booking" on public.bookings
   for insert to anon, authenticated with check (
