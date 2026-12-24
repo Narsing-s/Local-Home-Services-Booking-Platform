@@ -39,6 +39,7 @@ grant select, update on public.bookings to authenticated;
 
 drop policy if exists "Admins can view bookings" on public.bookings;
 drop policy if exists "Admins can update bookings" on public.bookings;
+drop policy if exists "Anyone can submit a booking" on public.bookings;
 -- Anyone may submit a booking request. Public users cannot read or modify requests.
 create policy "Anyone can submit a booking" on public.bookings
   for insert to anon, authenticated with check (
