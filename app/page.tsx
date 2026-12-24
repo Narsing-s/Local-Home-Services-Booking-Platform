@@ -61,7 +61,7 @@ export default function Home() {
         <div className="hidden md:flex gap-3"><a className="btn btn-light text-sm" href="/admin">Admin login</a><a className="btn btn-primary text-sm" href="#book">Book a service <ArrowRight size={16}/></a></div>
         <button className="md:hidden p-2" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button>
       </div>
-      {menu&&<div className="md:hidden px-5 pb-5 grid gap-3 font-semibold"><a href="#services" onClick={()=>setMenu(false)}>Services</a><a href="/poojari" onClick={()=>setMenu(false)}>Poojari booking</a><a href="#how" onClick={()=>setMenu(false)}>How it works</a><a href="#book" onClick={()=>setMenu(false)}>Book now</a><a href="/admin">Admin login</a></div>}
+      {menu&&<div className="md:hidden px-5 pb-5 grid gap-3 font-semibold"><a href="#services" onClick={()=>setMenu(false)}>Services</a><a href="/poojari" onClick={()=>setMenu(false)}>Poojari booking</a><a href="/customer" onClick={()=>setMenu(false)}>My account</a><a href="/provider" onClick={()=>setMenu(false)}>Join as professional</a><a href="#how" onClick={()=>setMenu(false)}>How it works</a><a href="#book" onClick={()=>setMenu(false)}>Book now</a><a href="/admin">Admin login</a></div>}
     </header>
 
     <section className="relative overflow-hidden bg-[#edf2e9]">
