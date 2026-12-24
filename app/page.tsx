@@ -27,14 +27,14 @@ export default function Home() {
   const [demo,setDemo] = useState(false);
   const [catalog,setCatalog] = useState<Array<{name:string;detail:string;icon:any;tone:string}>>(services);
   useEffect(()=>setDemo(!hasSupabase),[]);
-  useEffect(()=>{ if(hasSupabase && supabase){ supabase.from("service_categories").select("name,description").eq("active",true).order("name").then(({data})=>{ if(data?.length){ const icons:Record<string,any>={Painter:Paintbrush,Plumber:Wrench,Mason:Hammer,Electrician:Zap,Poojari:Flower2,Carpenter:Hammer,"AC technician":Zap,Cleaner:Sparkles}; setCatalog(data.map(x=>({name:x.name,detail:x.description,icon:icons[x.name]||House,tone:"bg-[#eff5e9] text-forest"}))); } }); } },[]);
+  useEffect(()=>{if(hasSupabase&&supabase){supabase.from("service_categories").select("name,description").eq("active",true).order("name").then(({data})=>{if(data?.length){const icons:Record<string,any>={Painter:Paintbrush,Plumber:Wrench,Mason:Hammer,Electrician:Zap,Poojari:Flower2,Carpenter:Hammer,"AC technician":Zap,Cleaner:Sparkles};setCatalog(data.map(x=>({name:x.name,detail:x.description,icon:icons[x.name]||House,tone:"bg-[#eff5e9] text-forest"})));}});}},[]);
   const update = (key: keyof typeof empty, value:string) => setForm(p=>({...p,[key]:value}));
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setMessage("");
     try {
-      let customerUserId: string | null = null;
-      if (hasSupabase && supabase) { const { data } = await supabase.auth.getUser(); customerUserId = data.user?.id ?? null; }
-      const booking = { ...form, customer_user_id: customerUserId, id: makeId(), created_at: new Date().toISOString(), status:"pending" as const, booking_fee:100, payment_status:"unpaid" as const };
+      let customerUserId:string|null=null;
+      if(hasSupabase&&supabase){const {data}=await supabase.auth.getUser();customerUserId=data.user?.id??null;}
+      const booking = { ...form, customer_user_id:customerUserId, id: makeId(), created_at: new Date().toISOString(), status:"pending" as const, booking_fee:100, payment_status:"unpaid" as const };
       if (hasSupabase && supabase) {
         const { error } = await supabase.from("bookings").insert(booking);
         if (error) throw error;
@@ -57,15 +57,11 @@ export default function Home() {
     <header className="bg-paper border-b border-[#e8ece5] sticky top-0 z-30">
       <div className="container h-[76px] flex items-center justify-between">
         <a href="#" className="flex items-center gap-3"><span className="w-10 h-10 rounded-2xl bg-forest text-lime grid place-items-center"><House size={21}/></span><span className="font-black text-xl tracking-tight">kaam<span className="text-forest">setu</span><small className="block text-[9px] tracking-[.2em] text-gray-500 font-bold -mt-1">LOCAL WORK. TRUSTED HANDS.</small></span></a>
-        <nav className="hidden md:flex items-center gap-8 text-sm font-bold text-[#526158]"><a href="#services" className="hover:text-forest">Services</a><a href="/poojari" className="hover:text-forest">Poojari booking</a><a href="/customer" className="hover:text-forest">My account</a><a href="/provider" className="hover:text-forest">Join as professional</a><a href="#how" className="hover:text-forest">How it works</a><a href="#book" className="hover:text-forest">Book a professional</a><a href="#track" className="hover:text-forest">Track request</a></nav>
+        <nav className="hidden md:flex items-center gap-8 text-sm font-bold text-[#526158]"><a href="#services" className="hover:text-forest">Services</a><a href="/poojari" className="hover:text-forest">Poojari booking</a><a href="#how" className="hover:text-forest">How it works</a><a href="#book" className="hover:text-forest">Book a professional</a><a href="#track" className="hover:text-forest">Track request</a><a href="/customer" className="hover:text-forest">My account</a></nav>
         <div className="hidden md:flex gap-3"><a className="btn btn-light text-sm" href="/admin">Admin login</a><a className="btn btn-primary text-sm" href="#book">Book a service <ArrowRight size={16}/></a></div>
         <button className="md:hidden p-2" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button>
       </div>
-feat/advanced-marketplace-portals
-      {menu&&<div className="md:hidden px-5 pb-5 grid gap-3 font-semibold"><a href="#services" onClick={()=>setMenu(false)}>Services</a><a href="/poojari" onClick={()=>setMenu(false)}>Poojari booking</a><a href="/customer" onClick={()=>setMenu(false)}>My account</a><a href="/provider" onClick={()=>setMenu(false)}>Join as professional</a><a href="#how" onClick={()=>setMenu(false)}>How it works</a><a href="#book" onClick={()=>setMenu(false)}>Book now</a><a href="/admin">Admin login</a></div>}
-=======
       {menu&&<div className="md:hidden px-5 pb-5 grid gap-3 font-semibold"><a href="#services" onClick={()=>setMenu(false)}>Services</a><a href="/poojari" onClick={()=>setMenu(false)}>Poojari booking</a><a href="#how" onClick={()=>setMenu(false)}>How it works</a><a href="#book" onClick={()=>setMenu(false)}>Book now</a><a href="/customer">My bookings</a><a href="/provider">Partner portal</a><a href="/admin">Admin login</a></div>}
-main
     </header>
 
     <section className="relative overflow-hidden bg-[#edf2e9]">
@@ -89,11 +85,7 @@ main
     </section>
 
     <section id="services" className="container py-20"><div className="flex flex-wrap justify-between items-end gap-4 mb-9"><div><p className="eyebrow text-forest mb-3">WHAT CAN WE HELP WITH?</p><h2 className="text-3xl md:text-4xl font-black tracking-tight">The right person for<br className="hidden sm:block"/> the job.</h2></div><p className="text-[#68756d] max-w-sm leading-7">Choose a service to get started. Share the details and your preferred time — we’ll take it from there.</p></div>
-feat/advanced-marketplace-portals
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{catalog.map(({name,detail,icon:Icon,tone})=><button key={name} onClick={()=>{update("service",name);document.getElementById("book")?.scrollIntoView({behavior:"smooth"});}} className="card p-6 text-left hover:-translate-y-1 hover:shadow-soft transition group"><span className={`w-14 h-14 rounded-2xl grid place-items-center ${tone}`}><Icon size={26}/></span><h3 className="font-black text-xl mt-5">{name}</h3><p className="text-sm text-gray-500 mt-2">{detail}</p><span className="flex items-center gap-2 text-forest font-bold text-sm mt-6">Book this service <ArrowRight size={15} className="group-hover:translate-x-1 transition"/></span></button>)}</div>
-=======
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{services.map(({name,detail,icon:Icon,tone})=><button key={name} onClick={()=>{if(name==="Poojari"){window.location.href="/poojari";return;}update("service",name);document.getElementById("book")?.scrollIntoView({behavior:"smooth"});}} className="card p-6 text-left hover:-translate-y-1 hover:shadow-soft transition group"><span className={`w-14 h-14 rounded-2xl grid place-items-center ${tone}`}><Icon size={26}/></span><h3 className="font-black text-xl mt-5">{name}</h3><p className="text-sm text-gray-500 mt-2">{detail}</p><span className="flex items-center gap-2 text-forest font-bold text-sm mt-6">Book this service <ArrowRight size={15} className="group-hover:translate-x-1 transition"/></span></button>)}</div>
-main
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{catalog.map(({name,detail,icon:Icon,tone})=><button key={name} onClick={()=>{if(name==="Poojari"){window.location.href="/poojari";return;}update("service",name);document.getElementById("book")?.scrollIntoView({behavior:"smooth"});}} className="card p-6 text-left hover:-translate-y-1 hover:shadow-soft transition group"><span className={`w-14 h-14 rounded-2xl grid place-items-center ${tone}`}><Icon size={26}/></span><h3 className="font-black text-xl mt-5">{name}</h3><p className="text-sm text-gray-500 mt-2">{detail}</p><span className="flex items-center gap-2 text-forest font-bold text-sm mt-6">Book this service <ArrowRight size={15} className="group-hover:translate-x-1 transition"/></span></button>)}</div>
     </section>
 
     <section id="how" className="bg-[#17251f] text-white py-20"><div className="container"><p className="eyebrow text-lime mb-3">SIMPLE FROM START TO FINISH</p><h2 className="text-3xl md:text-4xl font-black tracking-tight">A better way to get<br/>the work done.</h2><div className="grid md:grid-cols-3 gap-8 mt-12">{[{n:"01",t:"Tell us what you need",d:"Choose a service, describe the work and share your area and address."},{n:"02",t:"We review your request",d:"Our admin team checks the details, confirms availability and approves the booking."},{n:"03",t:"Meet and agree on site",d:"The professional visits your location. You discuss and agree the actual work price directly on site."}].map(x=><div key={x.n} className="border-t border-white/20 pt-5"><span className="text-lime font-black text-sm">{x.n}</span><h3 className="font-black text-xl mt-5">{x.t}</h3><p className="text-white/60 leading-7 mt-3">{x.d}</p></div>)}</div></div></section>
@@ -104,11 +96,7 @@ main
         <div className="grid sm:grid-cols-2 gap-5">
           <div><label className="label">Your full name *</label><input className="field" required value={form.customer_name} onChange={e=>update("customer_name",e.target.value)} placeholder="Enter your name"/></div>
           <div><label className="label">Mobile number *</label><input className="field" required inputMode="tel" pattern="[0-9+() -]{10,15}" value={form.phone} onChange={e=>update("phone",e.target.value)} placeholder="10-digit mobile number"/></div>
-feat/advanced-marketplace-portals
-          <div><label className="label">Service required *</label><select className="field" value={form.service} onChange={e=>update("service",e.target.value)}>{[...catalog.map(s=>s.name),"Other"].map(s=><option key={s}>{s}</option>)}</select></div>
-=======
-          <div><label className="label">Service required *</label><select className="field" value={form.service} onChange={e=>update("service",e.target.value)}>{[...services.filter(s=>s.name!=="Poojari").map(s=>s.name),"Other"].map(s=><option key={s}>{s}</option>)}</select></div>
-main
+          <div><label className="label">Service required *</label><select className="field" value={form.service} onChange={e=>update("service",e.target.value)}>{[...catalog.filter(s=>s.name!=="Poojari").map(s=>s.name),"Other"].map(s=><option key={s}>{s}</option>)}</select></div>
           <div><label className="label">Type of work *</label><input className="field" required value={form.work_type} onChange={e=>update("work_type",e.target.value)} placeholder="e.g. Bathroom pipe repair"/></div>
           <div className="sm:col-span-2"><label className="label">Describe the work *</label><textarea className="field min-h-28 resize-y" required minLength={10} value={form.description} onChange={e=>update("description",e.target.value)} placeholder="Explain what needs to be done, approximate size, materials or any special requirements..."/></div>
           <div><label className="label">Area / locality *</label><input className="field" required value={form.area} onChange={e=>update("area",e.target.value)} placeholder="e.g. Madhurawada"/></div>
@@ -123,11 +111,7 @@ main
 
     <section id="track" className="bg-[#edf2e9] py-16"><div className="container max-w-3xl"><div className="text-center"><p className="eyebrow text-forest mb-3">KEEP IN THE LOOP</p><h2 className="text-3xl font-black">Track your request</h2><p className="text-gray-500 mt-2">Enter your booking reference and the mobile number used.</p></div><div className="grid sm:grid-cols-[1fr_1fr_auto] gap-2 mt-7"><input className="field" value={trackId} onChange={e=>setTrackId(e.target.value)} placeholder="Booking reference (e.g. KS-1234567)"/><input className="field" value={trackPhone} onChange={e=>setTrackPhone(e.target.value)} placeholder="Your mobile number"/><button className="btn btn-dark shrink-0" onClick={track}>Find booking</button></div>{tracked.length>0&&<div className="grid gap-3 mt-5">{tracked.map(b=><div key={b.id} className="card p-4 flex flex-wrap justify-between gap-3"><div><p className="font-black">{b.service} · {b.work_type}</p><p className="text-xs text-gray-500 mt-1">{b.id} · {b.area}</p></div><span className="text-xs font-bold rounded-full bg-[#eff5e9] text-forest px-3 py-2 self-center">{b.status}</span></div>)}</div>}{tracked.length===0&&trackPhone&&<p className="text-center text-sm text-gray-500 mt-4">No matching bookings found yet. Check the mobile number and try again.</p>}</div></section>
 
-feat/advanced-marketplace-portals
-    <footer className="bg-[#17251f] text-white py-10"><div className="container flex flex-col sm:flex-row justify-between gap-6"><div><p className="font-black text-2xl">kaam<span className="text-lime">setu</span></p><p className="text-white/50 text-sm mt-2">Local work. Trusted hands.</p></div><div className="text-sm text-white/60 flex flex-col sm:items-end gap-2"><a href="/customer" className="hover:text-lime">Customer portal</a><a href="/provider" className="hover:text-lime">Professional portal</a><a href="/admin" className="hover:text-lime">Admin portal</a><p>© {new Date().getFullYear()} KaamSetu. All rights reserved.</p></div></div></footer>
-=======
     <footer className="bg-[#17251f] text-white py-10"><div className="container flex flex-col sm:flex-row justify-between gap-6"><div><p className="font-black text-2xl">kaam<span className="text-lime">setu</span></p><p className="text-white/50 text-sm mt-2">Local work. Trusted hands.</p></div><div className="text-sm text-white/60 flex flex-col sm:items-end gap-2"><a href="/customer" className="hover:text-lime">Customer portal</a><a href="/provider" className="hover:text-lime">Professional portal</a><a href="/poojari/provider" className="hover:text-lime">Poojari partner portal</a><a href="/admin" className="hover:text-lime">Admin portal</a><p>© {new Date().getFullYear()} KaamSetu. All rights reserved.</p></div></div></footer>
-    main
     {demo&&<div className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-4 sm:w-auto bg-[#17251f] text-white text-[11px] px-4 py-3 rounded-xl shadow-xl z-40">Demo storage active · Add Supabase credentials for shared live bookings.</div>}
   </main>;
 }
