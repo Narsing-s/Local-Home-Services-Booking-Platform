@@ -1,34 +1,35 @@
 name: CI
+
 on:
   push:
-feat/advanced-marketplace-portals
-    branches: ["main", "feat/advanced-marketplace-portals"]
+    branches:
+      - main
+      - 'feat/**'
   pull_request:
-    branches: ["main"]
-=======
-    branches: [main, 'feat/**']
-  pull_request:
-    branches: [main]
+    branches:
+      - main
+
 permissions:
   contents: read
-  main
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-feat/advanced-marketplace-portals
+          cache: npm
+
       - name: Install dependencies
         run: npm install
+
       - name: TypeScript validation
         run: npm run typecheck
+
       - name: Production build
         run: npm run build
-=======
-      - run: npm install
-      - run: npm run typecheck
-      - run: npm run build
-main
