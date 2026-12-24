@@ -264,3 +264,29 @@ revoke all on function public.customer_submit_review(text,integer,text) from pub
 grant execute on function public.customer_submit_review(text,integer,text) to authenticated;
 
 -- Admin/provider assignment history is recorded by the admin UI and database events.
+
+
+-- Operational state and role-specific permissions.
+alter table public.bookings add column if not exists provider_job_status text not null default 'assigned'
+ check (provider_job_status in ('assigned','accepted','on_the_way','started','completed'));
+grant update (full_name,phone,service_categories,experience_years,bio,city,area,availability) on public.provider_profiles to authenticated;
+grant update on public.provider_profiles to authenticated;
+create or replace function public.provider_update_job(booking_ref text,new_status text,note_text text default '')
+returns boolean language plpgsql security definer set search_path=public as $$
+declare changed integer;
+begin
+ if new_status not in ('accepted','on_the_way','started','completed') then raise exception 'Invalid job status.'; end if;
+ update public.bookings b set provider_job_status=new_status,
+ status=case when new_status='completed' then 'completed' else 'assigned' end,
+ admin_note=case when note_text='' then b.admin_note else note_text end
+ where b.id=booking_ref and b.provider_id in (select p.id from public.provider_profiles p where p.user_id=auth.uid() and p.status='verified')
+ and ((new_status='accepted' and b.provider_job_status='assigned') or
+      (new_status='on_the_way' and b.provider_job_status='accepted') or
+      (new_status='started' and b.provider_job_status='on_the_way') or
+      (new_status='completed' and b.provider_job_status='started'));
+ get diagnostics changed=row_count;
+ if changed=1 then insert into public.booking_events(booking_id,actor_id,event_type,note) values(booking_ref,auth.uid(),new_status,note_text); end if;
+ return changed=1;
+end; $$;
+revoke all on function public.provider_update_job(text,text,text) from public;
+grant execute on function public.provider_update_job(text,text,text) to authenticated;
