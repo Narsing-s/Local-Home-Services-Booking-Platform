@@ -25,7 +25,7 @@ export default function Home() {
   const [trackId,setTrackId] = useState("");
   const [tracked,setTracked] = useState<Booking[]>([]);
   const [demo,setDemo] = useState(false);
-  const [catalog,setCatalog] = useState(services);
+  const [catalog,setCatalog] = useState<Array<{name:string;detail:string;icon:any;tone:string}>>(services);
   useEffect(()=>setDemo(!hasSupabase),[]);
   useEffect(()=>{ if(hasSupabase && supabase){ supabase.from("service_categories").select("name,description").eq("active",true).order("name").then(({data})=>{ if(data?.length){ const icons:Record<string,any>={Painter:Paintbrush,Plumber:Wrench,Mason:Hammer,Electrician:Zap,Poojari:Flower2,Carpenter:Hammer,"AC technician":Zap,Cleaner:Sparkles}; setCatalog(data.map(x=>({name:x.name,detail:x.description,icon:icons[x.name]||House,tone:"bg-[#eff5e9] text-forest"}))); } }); } },[]);
   const update = (key: keyof typeof empty, value:string) => setForm(p=>({...p,[key]:value}));
