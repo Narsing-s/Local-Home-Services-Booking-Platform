@@ -1,0 +1,1 @@
+import AdminWorkspace from "@/components/AdminWorkspace"; export default function Page(){return <AdminWorkspace mode="finance"/>;}

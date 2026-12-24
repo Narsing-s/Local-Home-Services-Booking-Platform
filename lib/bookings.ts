@@ -1,4 +1,4 @@
-export type BookingStatus = "pending" | "approved" | "rejected" | "assigned" | "completed" | "cancelled";
+export type BookingStatus = "pending" | "approved" | "rejected" | "assigned" | "in_progress" | "completed" | "cancelled";
 export type Booking = {
   id: string; created_at: string; customer_name: string; phone: string; service: string; customer_user_id?: string | null; provider_id?: string | null; provider_job_status?: "assigned" | "accepted" | "on_the_way" | "started" | "completed";
   work_type: string; description: string; area: string; address: string;

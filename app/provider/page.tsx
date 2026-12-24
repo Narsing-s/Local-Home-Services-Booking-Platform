@@ -1,3 +1,4 @@
+feat/advanced-marketplace-portals
 "use client";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -24,3 +25,6 @@ export default function ProviderPortal(){
  {profile.status==="verified"?<section><h2 className="font-black text-xl mb-4">Assigned jobs ({jobs.length})</h2>{jobs.length===0?<div className="card p-8 text-center text-sm text-gray-500">No assigned jobs currently.</div>:<div className="grid gap-4">{jobs.map(j=><article key={j.id} className="card p-5"><div className="flex flex-wrap justify-between gap-3"><div><p className="font-black">{j.service} · {j.work_type}</p><p className="text-xs text-gray-400 mt-1">{j.id} · {j.preferred_date} · {j.preferred_time}</p></div><span className="text-xs font-bold bg-[#eff5e9] text-forest rounded-full px-3 py-2">{j.provider_job_status||"assigned"}</span></div><p className="text-sm mt-3">{j.customer_name} · {j.phone}</p><p className="text-sm text-gray-500 mt-1">{j.area} · {j.address}</p><p className="text-sm text-gray-600 mt-2">{j.description}</p><div className="flex flex-wrap gap-2 mt-4">{j.provider_job_status==="assigned"&&<button onClick={()=>advance(j,"accepted")} className="btn btn-primary text-xs">Accept job</button>}{j.provider_job_status==="accepted"&&<button onClick={()=>advance(j,"on_the_way")} className="btn btn-primary text-xs">On the way</button>}{j.provider_job_status==="on_the_way"&&<button onClick={()=>advance(j,"started")} className="btn btn-primary text-xs">Start work</button>}{j.provider_job_status==="started"&&<button onClick={()=>advance(j,"completed")} className="btn btn-primary text-xs">Mark completed</button>}</div></article>)}</div>}</section>:<div className="card p-6 text-sm text-gray-600">Your account is {profile.status}. Job access will be enabled after admin verification.</div>}</>}
  </div></main>;
 }
+=======
+import ProviderPortal from "@/components/ProviderPortal"; export default function Page(){return <ProviderPortal role="professional"/>;}
+main
